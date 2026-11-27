@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan Haiqal & Haniya</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- AOS (Animate On Scroll) CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#080d1a',
+            },
+            gold: '#d4af37',
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Continuous Subtle Glow Animation */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.1); }
+    }
+    .animate-glow-slow {
+      animation: pulseGlow 8s ease-in-out infinite;
+    }
+
+    /* Pattern Damask Halus di Belakang Ranting */
+    .bg-damask-pattern {
+      background-image: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.75) 0%, rgba(8, 13, 26, 0.98) 100%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4af37' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M40 0C25 20 20 25 0 40c20 15 25 20 40 40 15-20 20-25 40-40C60 25 55 20 40 0zm0 15c10 12 12 15 25 25-13 10-15 13-25 25-10-12-12-15-25-25 13-10 15-13 25-25z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Custom Scrollbar */
+    #comment-container::-webkit-scrollbar { width: 4px; }
+    #comment-container::-webkit-scrollbar-track { background: #0f172a; }
+    #comment-container::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+    /* Keyframes Animasi Transisi Tab (Ekstra Pelan & Lembut) */
+    @keyframes tabFadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .tab-content {
+      display: none;
+      opacity: 0;
+    }
+    .tab-content.active-tab {
+      display: block;
+      animation: tabFadeSlideUp 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Nav Item Active Styling */
+    .nav-btn.active {
+      color: #fef08a;
+      background-color: rgba(212, 175, 55, 0.25);
+      border-radius: 0.75rem;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 font-sans text-slate-100 antialiased selection:bg-slate-800 selection:text-white min-h-screen relative overflow-x-hidden">
+
+  <!-- Canvas Falling Flower Petals Background -->
+  <canvas id="petal-canvas" class="fixed inset-0 pointer-events-none z-10 opacity-80"></canvas>
+
+  <!-- Ambient Glow Lights Background -->
+  <div class="fixed top-10 left-1/2 -translate-x-1/2 w-[380px] h-[380px] bg-blue-600/20 rounded-full blur-[140px] pointer-events-none z-0 animate-glow-slow"></div>
+  <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] bg-amber-500/15 rounded-full blur-[150px] pointer-events-none z-0 animate-glow-slow" style="animation-delay: 2.5s;"></div>
+
+  <!-- ==================== COVER OVERLAY (Welcome Gate) ==================== -->
+  <div id="welcome-cover" class="fixed inset-0 z-50 flex flex-col items-center justify-between bg-navy-950/95 backdrop-blur-xl p-6 text-center transition-all duration-1000 ease-in-out overflow-y-auto">
+    
+    <div class="mt-8 relative z-20" data-aos="fade-down">
+      <p class="text-[10px] tracking-[0.3em] uppercase text-amber-300/80 font-semibold mb-2">The Wedding Of</p>
+      <h1 class="font-serif text-3xl md:text-4xl text-white font-bold tracking-wider drop-shadow-md">HAIQAL & HANIYA</h1>
+    </div>
+
+    <!-- Hero Image dalam Frame Arch Elegant dengan Bunga Emas -->
+    <div class="my-6 relative w-64 h-80 rounded-t-full border-2 border-amber-400/60 p-2 shadow-[0_0_35px_rgba(212,175,55,0.3)] bg-navy-950/80 z-20" data-aos="zoom-in" data-aos-delay="200">
+      
+      <!-- Ornamen Bunga Emas di Atas Arch -->
+      <svg class="absolute -top-7 -left-7 w-20 h-20 text-amber-400 pointer-events-none z-30 drop-shadow-lg" viewBox="0 0 100 100" fill="currentColor">
+        <path d="M50 35c-3-8-12-10-18-4-6 6-4 15 4 18 8 3 10 12 4 18-6 6-15 4-18-4M50 35c3-8 12-10 18-4 6 6 4 15-4 18-8 3-10 12-4 18 6 6 15 4 18-4"/>
+        <path d="M10,90 Q30,40 80,20 M15,95 Q40,55 85,30" stroke="currentColor" stroke-width="4" fill="none"/>
+        <circle cx="80" cy="20" r="5"/>
+        <circle cx="85" cy="30" r="4"/>
+      </svg>
+      <svg class="absolute -top-7 -right-7 w-20 h-20 text-amber-400 transform scale-x-[-1] pointer-events-none z-30 drop-shadow-lg" viewBox="0 0 100 100" fill="currentColor">
+        <path d="M50 35c-3-8-12-10-18-4-6 6-4 15 4 18 8 3 10 12 4 18-6 6-15 4-18-4M50 35c3-8 12-10 18-4 6 6 4 15-4 18-8 3-10 12-4 18 6 6 15 4 18-4"/>
+        <path d="M10,90 Q30,40 80,20 M15,95 Q40,55 85,30" stroke="currentColor" stroke-width="4" fill="none"/>
+        <circle cx="80" cy="20" r="5"/>
+        <circle cx="85" cy="30" r="4"/>
+      </svg>
+
+      <div class="w-full h-full rounded-t-full overflow-hidden relative">
+        <img src="foto-pasangan.jpg" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop'" alt="Haiqal & Haniya" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-transparent opacity-70"></div>
+      </div>
+    </div>
+
+    <!-- Kotak Tamu Undangan -->
+    <div class="bg-navy-900/90 backdrop-blur-md p-6 rounded-2xl border border-amber-500/40 shadow-[0_10px_30px_rgba(0,0,0,0.5)] max-w-sm w-full my-auto relative z-20" data-aos="fade-up" data-aos-delay="400">
+      <p class="text-[11px] text-slate-400 font-medium uppercase tracking-widest">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      <h2 id="guest-name-cover" class="text-xl font-bold text-white mt-2 min-h-[28px] tracking-wide">Tamu Undangan</h2>
+      <p class="text-xs text-amber-300/80 mt-1 italic">di tempat</p>
+      
+      <button onclick="openWedding()" class="mt-6 w-full py-3.5 bg-gradient-to-r from-amber-200 via-white to-amber-200 hover:brightness-110 text-navy-950 text-xs font-bold tracking-widest uppercase rounded-xl shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all active:scale-95 flex items-center justify-center gap-2">
+        <span>✉️</span>
+        <span>Buka Undangan</span>
+      </button>
+    </div>
+
+    <p class="text-[10px] text-slate-500 my-4 relative z-20">Mohon maaf apabila ada kesalahan penulisan nama/gelar</p>
+  </div>
+
+  <!-- Audio Background -->
+  <audio id="wedding-music" loop>
+    <source src="musik-pernikahan.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Tombol Musik Melayang -->
+  <button id="music-btn" onclick="toggleMusic()" class="hidden fixed top-6 right-6 z-40 w-11 h-11 bg-navy-900/90 border border-amber-400/40 text-amber-300 rounded-full shadow-[0_0_20px_rgba(0,0,0,0.6)] flex items-center justify-center text-lg animate-spin" style="animation-duration: 6s;">
+    🎵
+  </button>
+
+  <!-- ==================== CONTAINER UTAMA UNDANGAN ==================== -->
+  <main class="max-w-md mx-auto bg-damask-pattern min-h-screen shadow-2xl relative overflow-hidden border-x border-amber-500/30 z-20 pb-28 pt-8 px-4 flex flex-col justify-center">
+    
+    <!-- BATANG POHON MENJALAR DI SISI KIRI & KANAN -->
+    <div class="absolute top-0 bottom-0 left-0 w-12 pointer-events-none z-10 opacity-70">
+      <svg class="w-full h-full text-amber-400/80" viewBox="0 0 50 1000" preserveAspectRatio="none" fill="none" stroke="currentColor">
+        <path d="M5,0 Q25,120 5,250 T20,500 T5,750 T15,1000" stroke-width="2.5"/>
+        <path d="M2,0 Q15,130 2,260 T12,510 T2,760 T8,1000" stroke-width="1" opacity="0.5"/>
+        <path d="M12,80 Q35,60 45,75 M12,80 Q30,95 40,110" stroke-width="1.5"/><circle cx="45" cy="75" r="4" fill="currentColor"/><circle cx="40" cy="110" r="3" fill="currentColor"/>
+        <path d="M10,320 Q35,300 45,315 M10,320 Q30,335 42,350" stroke-width="1.5"/><circle cx="45" cy="315" r="4" fill="currentColor"/><circle cx="42" cy="350" r="3" fill="currentColor"/>
+        <path d="M14,620 Q35,600 45,615 M14,620 Q30,635 42,650" stroke-width="1.5"/><circle cx="45" cy="615" r="4" fill="currentColor"/><circle cx="42" cy="650" r="3" fill="currentColor"/>
+        <path d="M8,880 Q35,860 45,875 M8,880 Q30,895 40,910" stroke-width="1.5"/><circle cx="45" cy="875" r="4" fill="currentColor"/><circle cx="40" cy="910" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <div class="absolute top-0 bottom-0 right-0 w-12 pointer-events-none z-10 opacity-70 transform scale-x-[-1]">
+      <svg class="w-full h-full text-amber-400/80" viewBox="0 0 50 1000" preserveAspectRatio="none" fill="none" stroke="currentColor">
+        <path d="M5,0 Q25,120 5,250 T20,500 T5,750 T15,1000" stroke-width="2.5"/>
+        <path d="M2,0 Q15,130 2,260 T12,510 T2,760 T8,1000" stroke-width="1" opacity="0.5"/>
+        <path d="M12,80 Q35,60 45,75 M12,80 Q30,95 40,110" stroke-width="1.5"/><circle cx="45" cy="75" r="4" fill="currentColor"/><circle cx="40" cy="110" r="3" fill="currentColor"/>
+        <path d="M10,320 Q35,300 45,315 M10,320 Q30,335 42,350" stroke-width="1.5"/><circle cx="45" cy="315" r="4" fill="currentColor"/><circle cx="42" cy="350" r="3" fill="currentColor"/>
+        <path d="M14,620 Q35,600 45,615 M14,620 Q30,635 42,650" stroke-width="1.5"/><circle cx="45" cy="615" r="4" fill="currentColor"/><circle cx="42" cy="650" r="3" fill="currentColor"/>
+        <path d="M8,880 Q35,860 45,875 M8,880 Q30,895 40,910" stroke-width="1.5"/><circle cx="45" cy="875" r="4" fill="currentColor"/><circle cx="40" cy="910" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- TAB 1: HOME (DENGAN NAMA TAMU "DEAR : ...") -->
+    <div id="tab-home" class="tab-content active-tab text-center my-auto relative z-20">
+      
+      <!-- Frame Foto Pasangan Arch Emas -->
+      <div class="mx-auto mb-3 relative w-40 h-52 rounded-t-full border-2 border-amber-400/70 p-1.5 shadow-[0_0_25px_rgba(212,175,55,0.25)] bg-navy-950/80">
+        <!-- Bunga Emas Kecil di Atas Arch -->
+        <svg class="absolute -top-4 -left-4 w-11 h-11 text-amber-400 pointer-events-none z-30 drop-shadow" viewBox="0 0 100 100" fill="currentColor">
+          <path d="M50 35c-3-8-12-10-18-4-6 6-4 15 4 18 8 3 10 12 4 18-6 6-15 4-18-4M50 35c3-8 12-10 18-4 6 6 4 15-4 18-8 3-10 12-4 18 6 6 15 4 18-4"/>
+          <path d="M10,90 Q30,40 80,20 M15,95 Q40,55 85,30" stroke="currentColor" stroke-width="4" fill="none"/>
+        </svg>
+        <svg class="absolute -top-4 -right-4 w-11 h-11 text-amber-400 transform scale-x-[-1] pointer-events-none z-30 drop-shadow" viewBox="0 0 100 100" fill="currentColor">
+          <path d="M50 35c-3-8-12-10-18-4-6 6-4 15 4 18 8 3 10 12 4 18-6 6-15 4-18-4M50 35c3-8 12-10 18-4 6 6 4 15-4 18-8 3-10 12-4 18 6 6 15 4 18-4"/>
+          <path d="M10,90 Q30,40 80,20 M15,95 Q40,55 85,30" stroke="currentColor" stroke-width="4" fill="none"/>
+        </svg>
+
+        <div class="w-full h-full rounded-t-full overflow-hidden relative">
+          <img src="foto-pasangan.jpg" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop'" alt="Haiqal & Haniya" class="w-full h-full object-cover object-center" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></div>
+        </div>
+      </div>
+
+      <!-- KOTAK DEAR TAMU UNDANGAN -->
+      <div class="mb-3 px-4 py-1.5 inline-block bg-navy-900/90 border border-amber-500/30 rounded-xl backdrop-blur-sm shadow-md">
+        <p class="text-[10px] text-slate-400 uppercase tracking-widest">Dear : <span id="guest-name-home" class="font-bold text-amber-200 capitalize">Bapak/Ibu/Saudara/i</span></p>
+      </div>
+
+      <p class="text-[9px] tracking-[0.3em] uppercase text-amber-300/80 font-medium mb-1">WALIMATUL 'URSY</p>
+      <h1 class="font-serif text-2xl md:text-3xl text-white font-bold tracking-widest my-1 drop-shadow-md">HAIQAL & HANIYA</h1>
+      <p class="text-[10px] text-slate-400 tracking-widest uppercase mt-1">MINGGU, 27 DESEMBER 2026</p>
+
+      <!-- Live Countdown Timer -->
+      <div class="grid grid-cols-4 gap-2 my-4 p-3 bg-navy-950/80 rounded-2xl border border-amber-500/30 shadow-[0_8px_20px_rgba(0,0,0,0.4)] backdrop-blur-md">
+        <div class="text-center">
+          <span id="days" class="block text-lg font-bold text-amber-200">00</span>
+          <span class="text-[9px] text-slate-400 uppercase font-medium">Hari</span>
+        </div>
+        <div class="text-center">
+          <span id="hours" class="block text-lg font-bold text-amber-200">00</span>
+          <span class="text-[9px] text-slate-400 uppercase font-medium">Jam</span>
+        </div>
+        <div class="text-center">
+          <span id="minutes" class="block text-lg font-bold text-amber-200">00</span>
+          <span class="text-[9px] text-slate-400 uppercase font-medium">Menit</span>
+        </div>
+        <div class="text-center">
+          <span id="seconds" class="block text-lg font-bold text-amber-200">00</span>
+          <span class="text-[9px] text-slate-400 uppercase font-medium">Detik</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: AYAT -->
+    <div id="tab-ayat" class="tab-content my-auto relative z-20">
+      <div class="p-6 bg-navy-950/80 border border-amber-500/40 rounded-2xl text-center shadow-[0_10px_25px_rgba(0,0,0,0.3)] backdrop-blur-md relative overflow-hidden">
+        <p class="text-xs text-slate-300 italic leading-relaxed relative z-10">
+          "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+        </p>
+        <div class="my-3 border-t border-amber-500/40 w-12 mx-auto relative z-10"></div>
+        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-widest relative z-10">— QS. AR-RUM: 21 —</p>
+      </div>
+    </div>
+
+    <!-- TAB 3: MEMPELAI -->
+    <div id="tab-mempelai" class="tab-content my-auto relative z-20">
+      <div class="p-5 bg-navy-950/90 border border-amber-500/40 rounded-3xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] backdrop-blur-md relative overflow-hidden">
+        
+        <h2 class="font-serif text-lg font-bold text-center text-amber-200 mb-4 tracking-widest uppercase relative z-10">
+          Mempelai
+        </h2>
+
+        <div class="space-y-4">
+          <!-- SUB-KARTU 1: Mempelai Pria (Haiqal) -->
+          <div class="p-4 bg-navy-900/90 border border-slate-700/60 rounded-2xl text-center shadow-inner relative overflow-hidden">
+            <div class="absolute -right-2 -bottom-4 font-serif text-8xl text-amber-400/10 select-none pointer-events-none font-bold leading-none z-0">H</div>
+            <div class="w-16 h-16 mx-auto mb-2 rounded-full p-1 bg-gradient-to-b from-amber-300/60 to-slate-800 border-2 border-amber-400/80 shadow-md overflow-hidden flex items-center justify-center relative z-10">
+              <img src="foto-haiqal.jpg" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop'" alt="Haiqal Naufal Mashabi" class="w-full h-full object-cover rounded-full" />
+            </div>
+            <span class="inline-block px-2.5 py-0.5 bg-slate-800/80 border border-amber-500/40 text-amber-200 text-[8px] uppercase font-semibold tracking-widest rounded-full mb-1 relative z-10">
+              Mempelai Pria
+            </span>
+            <h3 class="font-serif text-lg font-bold text-white tracking-wide leading-tight relative z-10">
+              Haiqal Naufal Mashabi, S.E
+            </h3>
+            <p class="text-[9px] text-slate-400 font-medium mt-1 relative z-10">Putra Dari:</p>
+            <p class="text-[11px] text-slate-300 relative z-10">
+              Bapak <span class="font-semibold text-white">Naufal Abdullah Mashabi (Alm)</span> & Ibu <span class="font-semibold text-white">Salma Anis bin Gatneh</span>
+            </p>
+          </div>
+
+          <!-- Pembatas -->
+          <div class="flex items-center justify-center gap-2">
+            <div class="h-[1px] bg-amber-400/30 w-8"></div>
+            <span class="text-amber-400 text-sm">🌹</span>
+            <span class="font-serif text-xl text-amber-300/80">&</span>
+            <span class="text-amber-400 text-sm">🌹</span>
+            <div class="h-[1px] bg-amber-400/30 w-8"></div>
+          </div>
+
+          <!-- SUB-KARTU 2: Mempelai Wanita (Haniya) -->
+          <div class="p-4 bg-navy-900/90 border border-slate-700/60 rounded-2xl text-center shadow-inner relative overflow-hidden">
+            <div class="absolute -left-2 -bottom-4 font-serif text-8xl text-amber-400/10 select-none pointer-events-none font-bold leading-none z-0">H</div>
+            <div class="w-16 h-16 mx-auto mb-2 rounded-full p-1 bg-gradient-to-b from-amber-300/60 to-slate-800 border-2 border-amber-400/80 shadow-md overflow-hidden flex items-center justify-center relative z-10">
+              <img src="foto-haniya.jpg" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300&auto=format&fit=crop'" alt="Haniya Amir Said" class="w-full h-full object-cover rounded-full" />
+            </div>
+            <span class="inline-block px-2.5 py-0.5 bg-slate-800/80 border border-amber-500/40 text-amber-200 text-[8px] uppercase font-semibold tracking-widest rounded-full mb-1 relative z-10">
+              Mempelai Wanita
+            </span>
+            <h3 class="font-serif text-lg font-bold text-white tracking-wide leading-tight relative z-10">
+              Haniya Amir Said bin Kuwair, S.Hum
+            </h3>
+            <p class="text-[9px] text-slate-400 font-medium mt-1 relative z-10">Putri Dari:</p>
+            <p class="text-[11px] text-slate-300 relative z-10">
+              Bapak <span class="font-semibold text-white">Amir Said bin Kuwair (Alm)</span> & Ibu <span class="font-semibold text-white">Barkah Abu Bakar bin Ishaq</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 4: ACARA -->
+    <div id="tab-acara" class="tab-content my-auto relative z-20">
+      <div class="p-6 bg-navy-950/80 border border-slate-700/60 rounded-2xl text-center shadow-[0_10px_25px_rgba(0,0,0,0.3)] backdrop-blur-md relative overflow-hidden">
+        <div class="w-12 h-12 bg-navy-900 text-amber-300 border border-amber-500/40 rounded-full flex items-center justify-center mx-auto mb-4 text-xl shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+          💍
+        </div>
+        <h3 class="font-serif text-xl font-bold text-white mb-1">AKAD NIKAH</h3>
+        <p class="text-xs font-semibold text-amber-200">Pukul 15.00 WIB</p>
+        <div class="my-4 border-t border-dashed border-slate-800"></div>
+        <p class="text-xs font-bold text-white">Hotel Surya Pare Kediri</p>
+        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Jl. Pahlawan Kusuma Bangsa No. 37, Kediri</p>
+        
+        <a href="https://maps.app.goo.gl/1P2dxf76jd5wzCNP8" target="_blank" 
+           class="inline-flex items-center gap-2 mt-6 px-6 py-2.5 bg-gradient-to-r from-amber-200 via-white to-amber-200 hover:brightness-110 text-navy-950 text-xs font-bold rounded-xl transition-all active:scale-95 shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+          <span>📍</span>
+          <span>Google Maps</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- TAB 5: UCAPAN -->
+    <div id="tab-ucapan" class="tab-content my-auto relative z-20">
+      <div class="p-6 bg-navy-950/80 rounded-2xl border border-slate-700/60 text-center shadow-[0_10px_25px_rgba(0,0,0,0.3)] backdrop-blur-md">
+        <h3 class="font-serif text-xl font-bold text-white mb-2">UCAPAN & DOA</h3>
+        <p class="text-xs text-slate-400 mb-4">Berikan ucapan selamat dan doa restu Anda untuk kedua mempelai.</p>
+        
+        <!-- Form Ucapan -->
+        <form id="comment-form" class="space-y-3 text-left">
+          <input type="text" id="comment-name" placeholder="Nama Anda" required class="w-full px-4 py-2 text-xs bg-navy-900 border border-slate-700/80 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 transition">
+          <textarea id="comment-text" placeholder="Komentar atau Ucapan" required rows="2" class="w-full px-4 py-2 text-xs bg-navy-900 border border-slate-700/80 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 transition"></textarea>
+          <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-amber-200 via-white to-amber-200 hover:brightness-110 text-navy-950 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 shadow">
+            <span>🕊️</span> Kirim Ucapan
+          </button>
+        </form>
+
+        <!-- Daftar Ucapan -->
+        <div id="comment-container" class="mt-4 space-y-2 max-h-[180px] overflow-y-auto pr-1 text-left">
+          <p class="text-xs text-center text-slate-500 italic py-2">Belum ada ucapan.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FIXED BOTTOM NAVIGATION BAR ==================== -->
+  <div id="bottom-nav" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-sm w-[92%] bg-navy-950/90 border border-amber-500/40 backdrop-blur-xl rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.8)] px-2 py-2">
+    <div class="flex items-center justify-around text-slate-400 text-[10px]">
+      
+      <button onclick="switchTab('tab-home', this)" class="nav-btn active flex flex-col items-center px-3 py-1.5 transition-all hover:text-amber-200">
+        <span class="text-base mb-0.5">🏠</span>
+        <span>Home</span>
+      </button>
+
+      <button onclick="switchTab('tab-ayat', this)" class="nav-btn flex flex-col items-center px-3 py-1.5 transition-all hover:text-amber-200">
+        <span class="text-base mb-0.5">📖</span>
+        <span>Ayat</span>
+      </button>
+
+      <button onclick="switchTab('tab-mempelai', this)" class="nav-btn flex flex-col items-center px-3 py-1.5 transition-all hover:text-amber-200">
+        <span class="text-base mb-0.5">💍</span>
+        <span>Mempelai</span>
+      </button>
+
+      <button onclick="switchTab('tab-acara', this)" class="nav-btn flex flex-col items-center px-3 py-1.5 transition-all hover:text-amber-200">
+        <span class="text-base mb-0.5">📅</span>
+        <span>Acara</span>
+      </button>
+
+      <button onclick="switchTab('tab-ucapan', this)" class="nav-btn flex flex-col items-center px-3 py-1.5 transition-all hover:text-amber-200">
+        <span class="text-base mb-0.5">✉️</span>
+        <span>Ucapan</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // 1. ANIMASI KELOPAK BUNGA GUGUR / MELAYANG (FALLING PETALS CANVAS)
+    const canvas = document.getElementById('petal-canvas');
+    const ctx = canvas.getContext('2d');
+    let petals = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Petal {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * -canvas.height;
+        this.size = Math.random() * 8 + 6;
+        this.speedY = Math.random() * 1.2 + 0.6;
+        this.speedX = Math.random() * 0.8 - 0.4;
+        this.rotation = Math.random() * 360;
+        this.rotationSpeed = Math.random() * 2 - 1;
+        this.opacity = Math.random() * 0.6 + 0.3;
+        const colors = ['212, 175, 55', '244, 114, 182', '251, 191, 36'];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += Math.sin(this.y * 0.02) + this.speedX;
+        this.rotation += this.rotationSpeed;
+        if (this.y > canvas.height + 20) {
+          this.reset();
+          this.y = -20;
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.rotation * Math.PI) / 180);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, this.size, this.size / 2, 0, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function initPetals() {
+      petals = [];
+      const count = Math.floor((canvas.width * canvas.height) / 15000);
+      for (let i = 0; i < Math.min(count, 35); i++) {
+        petals.push(new Petal());
+      }
+    }
+
+    function animatePetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      petals.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animatePetals);
+    }
+
+    initPetals();
+    animatePetals();
+
+    // 2. Inisialisasi Animasi AOS
+    AOS.init({ 
+      once: true, 
+      duration: 800,
+      easing: 'ease-out-cubic'
+    });
+
+    // Tangkap nama tamu dari parameter URL ?to=
+    const urlParams = new URLSearchParams(window.location.search);
+    const guest = urlParams.get('to');
+    if (guest) {
+      const formattedGuestName = decodeURIComponent(guest);
+      document.getElementById('guest-name-cover').textContent = formattedGuestName;
+      document.getElementById('guest-name-home').textContent = formattedGuestName;
+    }
+
+    // Fungsi Buka Undangan & Musik & Nav Bar
+    const music = document.getElementById('wedding-music');
+    const musicBtn = document.getElementById('music-btn');
+    const bottomNav = document.getElementById('bottom-nav');
+
+    function openWedding() {
+      const cover = document.getElementById('welcome-cover');
+      cover.classList.add('-translate-y-full', 'opacity-0');
+      setTimeout(() => cover.remove(), 1000);
+
+      music.play().catch(() => {});
+      musicBtn.classList.remove('hidden');
+      bottomNav.classList.remove('hidden');
+    }
+
+    let isPlaying = true;
+    function toggleMusic() {
+      if (isPlaying) { music.pause(); musicBtn.classList.remove('animate-spin'); }
+      else { music.play(); musicBtn.classList.add('animate-spin'); }
+      isPlaying = !isPlaying;
+    }
+
+    // 3. FUNGSI SWITCH TAB (DENGAN RE-TRIGGER ANIMASI HALUS)
+    function switchTab(tabId, btnElement) {
+      // Hide all tabs
+      const tabs = document.querySelectorAll('.tab-content');
+      tabs.forEach(tab => {
+        tab.classList.remove('active-tab');
+      });
+
+      // Show target tab
+      const targetTab = document.getElementById(tabId);
+      if (targetTab) {
+        // Trigger reflow agar animasi CSS terulang secara sempurna
+        void targetTab.offsetWidth;
+        targetTab.classList.add('active-tab');
+      }
+
+      // Update button active class
+      const navBtns = document.querySelectorAll('.nav-btn');
+      navBtns.forEach(btn => {
+        btn.classList.remove('active');
+      });
+      btnElement.classList.add('active');
+    }
+
+    // Guestbook (LocalStorage)
+    const commentForm = document.getElementById('comment-form');
+    const commentContainer = document.getElementById('comment-container');
+
+    document.addEventListener('DOMContentLoaded', loadComments);
+
+    commentForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('comment-name').value;
+      const text = document.getElementById('comment-text').value;
+      const date = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+      const comment = { name, text, date };
+      saveComment(comment);
+      addCommentToDOM(comment);
+      commentForm.reset();
+    });
+
+    function saveComment(comment) {
+      let comments = JSON.parse(localStorage.getItem('weddingComments_navy')) || [];
+      comments.unshift(comment);
+      localStorage.setItem('weddingComments_navy', JSON.stringify(comments));
+    }
+
+    function loadComments() {
+      let comments = JSON.parse(localStorage.getItem('weddingComments_navy')) || [];
+      if (comments.length > 0) {
+        commentContainer.innerHTML = '';
+        comments.forEach(addCommentToDOM);
+      }
+    }
+
+    function addCommentToDOM(comment) {
+      const commentDiv = document.createElement('div');
+      commentDiv.className = 'p-2.5 bg-navy-900 rounded-xl border border-slate-800';
+      commentDiv.innerHTML = `
+        <div class="flex justify-between items-center mb-1">
+          <p class="text-[11px] font-bold text-white">${comment.name}</p>
+          <p class="text-[8px] text-slate-500">${comment.date}</p>
+        </div>
+        <p class="text-[11px] text-slate-300 leading-relaxed">${comment.text}</p>
+      `;
+      if (commentContainer.querySelector('p.italic')) {
+        commentContainer.innerHTML = '';
+      }
+      commentContainer.prepend(commentDiv);
+    }
+
+    // Countdown Timer (27 Desember 2026)
+    const targetDate = new Date("2026-12-27T15:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance > 0) {
+        document.getElementById("days").innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+        document.getElementById("hours").innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+        document.getElementById("minutes").innerText = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+        document.getElementById("seconds").innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
